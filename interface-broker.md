@@ -1,5 +1,5 @@
 # broker接口文档
-<h2>获得可用的broker接口</h2>
+<h2>获得可用的broker的IP及port接口</h2>
 <h3>接口地址:http://address/getBroker</h3>
 <h3>Method:GET</h3>
 <h3>入参</h3>
@@ -25,17 +25,24 @@
 <td>code</td>
 <td>int</td>
 <td>状态码</td>
-<td>200成功 400失败</td>
+<td>200获取成功 511获取失败</td>
 </tr>
 <tr>
 <td>message</td>
 <td>string</td>
 <td>状态信息</td>
-<td>无</td>
+<td>
+200对应的message
+[getBroker success]
+511对应的message
+[sorry,there is no broker in redis]
+[all brokers disabled...please wait]
+[none of the broker is free...please wait]
+</td>
 </tr>
 <tr>
 <td>data</td>
-<td>jsonObject</td>
+<td>string</td>
 <td>返回的数据</td>
 <td>无</td>
 </tr>
